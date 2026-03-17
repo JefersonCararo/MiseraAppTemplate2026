@@ -72,4 +72,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/button_login" />
 
+    <ImageView
+        android:id="@+id/imageView5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:srcCompat="@mipmap/ic_tatu_round"
+        tools:layout_editor_absoluteX="33dp"
+        tools:layout_editor_absoluteY="54dp" />
+
 </androidx.constraintlayout.motion.widget.MotionLayout>
