@@ -33,7 +33,9 @@ class DashboardFragment : Fragment() {
     private lateinit var itemImageView: ImageView
     private var imageUri: Uri? = null
 
-
+    private lateinit var tipoItemEditText: EditText
+    private lateinit var descricaoItemEditText: EditText
+    private lateinit var telefoneItemEditText: EditText
     //TODO("Declare aqui as outras variaveis do tipo EditText que foram inseridas no layout")
     private lateinit var salvarButton: Button
     private lateinit var selectImageButton: Button
@@ -67,6 +69,9 @@ class DashboardFragment : Fragment() {
         salvarButton = view.findViewById(R.id.salvarItemButton)
         selectImageButton = view.findViewById(R.id.button_select_image)
         enderecoEditText = view.findViewById(R.id.enderecoItemEditText)
+        tipoItemEditText = view.findViewById(R.id.tipoItemEditText)
+        descricaoItemEditText = view.findViewById(R.id.enderecoItemEditText)
+        telefoneItemEditText = view.findViewById(R.id.telefoneItemEditText)
         //TODO("Capture aqui os outro campos que foram inseridos no layout. Por exemplo, ate
         // o momento so foi capturado o endereco (EditText)")
 
@@ -100,6 +105,42 @@ class DashboardFragment : Fragment() {
         val endereco = enderecoEditText.text.toString().trim()
 
         if (endereco.isEmpty() || imageUri == null) {
+            Toast.makeText(context, "Por favor, preencha todos os campos", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
+        uploadImageToFirestore()
+
+        val tipo = tipoItemEditText.text.toString().trim()
+
+        if (tipo.isEmpty() || imageUri == null) {
+            Toast.makeText(context, "Por favor, preencha todos os campos", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
+        uploadImageToFirestore()
+
+        val telefone = telefoneItemEditText.text.toString().trim()
+
+        if (telefone.isEmpty() || imageUri == null) {
+            Toast.makeText(context, "Por favor, preencha todos os campos", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
+        uploadImageToFirestore()
+
+        val descricao = enderecoEditText.text.toString().trim()
+
+        if (descricao.isEmpty() || imageUri == null) {
+            Toast.makeText(context, "Por favor, preencha todos os campos", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
+        uploadImageToFirestore()
+
+        val item = itemImageView.toString().trim()
+
+        if (item.isEmpty() || imageUri == null) {
             Toast.makeText(context, "Por favor, preencha todos os campos", Toast.LENGTH_SHORT)
                 .show()
             return
