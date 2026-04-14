@@ -70,7 +70,7 @@ class DashboardFragment : Fragment() {
         selectImageButton = view.findViewById(R.id.button_select_image)
         enderecoEditText = view.findViewById(R.id.enderecoItemEditText)
         tipoItemEditText = view.findViewById(R.id.tipoItemEditText)
-        descricaoItemEditText = view.findViewById(R.id.enderecoItemEditText)
+        descricaoItemEditText = view.findViewById(R.id.descricaoItemEditText)
         telefoneItemEditText = view.findViewById(R.id.telefoneItemEditText)
         //TODO("Capture aqui os outro campos que foram inseridos no layout. Por exemplo, ate
         // o momento so foi capturado o endereco (EditText)")
@@ -109,7 +109,6 @@ class DashboardFragment : Fragment() {
                 .show()
             return
         }
-        uploadImageToFirestore()
 
         val tipo = tipoItemEditText.text.toString().trim()
 
@@ -118,7 +117,6 @@ class DashboardFragment : Fragment() {
                 .show()
             return
         }
-        uploadImageToFirestore()
 
         val telefone = telefoneItemEditText.text.toString().trim()
 
@@ -127,7 +125,6 @@ class DashboardFragment : Fragment() {
                 .show()
             return
         }
-        uploadImageToFirestore()
 
         val descricao = enderecoEditText.text.toString().trim()
 
@@ -136,7 +133,6 @@ class DashboardFragment : Fragment() {
                 .show()
             return
         }
-        uploadImageToFirestore()
 
         val item = itemImageView.toString().trim()
 
@@ -158,9 +154,12 @@ class DashboardFragment : Fragment() {
             if (bytes != null) {
                 val base64Image = Base64.encodeToString(bytes, Base64.DEFAULT)
                 val endereco = enderecoEditText.text.toString().trim()
+                val telefone = telefoneItemEditText.text.toString().trim()
+                val tipo = tipoItemEditText.text.toString().trim()
+                val descricao = descricaoItemEditText.text.toString().trim()
                 //TODO("Capture aqui o conteudo que esta nos outros editTexts que foram criados")
 
-                val item = Item(endereco, base64Image)
+                val item = Item(endereco, descricao, telefone, tipo, base64Image)
 
                 saveItemIntoDatabase(item)
             }

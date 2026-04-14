@@ -21,6 +21,7 @@ import com.google.firebase.database.ValueEventListener
 import com.ifpr.androidapptemplate.R
 import com.ifpr.androidapptemplate.baseclasses.Item
 import com.ifpr.androidapptemplate.databinding.FragmentHomeBinding
+import org.w3c.dom.Text
 
 class HomeFragment : Fragment() {
 
@@ -64,8 +65,14 @@ class HomeFragment : Fragment() {
 
                         val imageView = itemView.findViewById<ImageView>(R.id.item_image)
                         val enderecoView = itemView.findViewById<TextView>(R.id.item_endereco)
+                        val tipoView = itemView.findViewById<TextView>(R.id.item_tipo)
+                        val descricaoView = itemView.findViewById<TextView>(R.id.item_descricao)
+                        val telefoneView = itemView.findViewById<TextView>(R.id.item_telefone)
 
                         enderecoView.text = "Endereço: ${item.endereco ?: "Não informado"}"
+                        tipoView.text = "Tipo: ${item.tipo ?: "Não informado"}"
+                        descricaoView.text = "Descrição: ${item.descricao ?: "Não informado"}"
+                        telefoneView.text = "Telefone: ${item.telefone ?: "Não informado"}"
 
                         if (!item.imageUrl.isNullOrEmpty()) {
                             Glide.with(container.context).load(item.imageUrl).into(imageView)
