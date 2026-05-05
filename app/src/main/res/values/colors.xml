@@ -7,5 +7,13 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="red"></color>
+    <color name="red">#FF0000</color>
+    <color name="brown">#895129</color>
+    <color name="magenta1">#B400C5</color>
+    <color name="magenta2">#8B019C</color>
+    <color name="verde1">#2DC949</color>
+    <color name="verde2">#25A33C</color>
+
+
+
 </resources>

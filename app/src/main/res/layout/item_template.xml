@@ -17,8 +17,7 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <!-- Campos futuros aqui -->
-
+            <!-- Imagem do item -->
             <ImageView
                 android:id="@+id/item_image"
                 android:layout_width="150dp"
@@ -27,41 +26,62 @@
                 android:layout_marginEnd="8dp"
                 android:scaleType="centerCrop" />
 
+            <!-- Tipo do item -->
             <TextView
                 android:id="@+id/item_tipo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nome:"
+                android:text="Tipo:"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:layout_marginTop="4dp"/>
 
+            <!-- Descrição do item -->
             <TextView
                 android:id="@+id/item_descricao"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Descrição:"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:layout_marginTop="2dp"/>
 
+            <!-- Endereço do item -->
             <TextView
                 android:id="@+id/item_endereco"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Endereço:"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:layout_marginTop="2dp"/>
 
+            <!-- Telefone do item -->
             <TextView
                 android:id="@+id/item_telefone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Telefone:"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:layout_marginTop="2dp"/>
+
+            <!-- Botão para abrir no Google Maps -->
+            <Button
+                android:id="@+id/openInMapsButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#4285F4"
+                android:text="Abrir no Google Maps"
+                android:textColor="#FFFFFF" />
+
         </LinearLayout>
 
     </LinearLayout>
 
+    <!-- Linha divisória -->
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"

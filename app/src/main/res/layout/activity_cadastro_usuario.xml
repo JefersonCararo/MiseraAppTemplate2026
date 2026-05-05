@@ -99,4 +99,12 @@
         app:layout_constraintBottom_toTopOf="@+id/textCadastroUsuarioTitle"
         app:srcCompat="@mipmap/ic_tatu"
         tools:layout_editor_absoluteX="379dp" />
+
+    <ImageView
+        android:id="@+id/imageView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:srcCompat="@mipmap/ic_tatu_round"
+        tools:layout_editor_absoluteX="5dp"
+        tools:layout_editor_absoluteY="62dp" />
 </androidx.constraintlayout.widget.ConstraintLayout>

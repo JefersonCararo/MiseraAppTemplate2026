@@ -36,7 +36,7 @@
         android:layout_width="89dp"
         android:layout_height="53dp"
         android:text="OI"
-        tools:layout_editor_absoluteX="157dp"
-        tools:layout_editor_absoluteY="273dp" />
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="72dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

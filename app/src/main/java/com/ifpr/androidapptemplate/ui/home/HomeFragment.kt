@@ -197,6 +197,7 @@ class HomeFragment : Fragment() {
                         val tipoView = itemView.findViewById<TextView>(R.id.item_tipo)
                         val descricaoView = itemView.findViewById<TextView>(R.id.item_descricao)
                         val telefoneView = itemView.findViewById<TextView>(R.id.item_telefone)
+                        val openInMapsButton = itemView.findViewById<Button>(R.id.openInMapsButton)
 
                         enderecoView.text = "Endereço: ${item.endereco ?: "Não informado"}"
                         tipoView.text = "Tipo: ${item.tipo ?: "Não informado"}"
@@ -211,6 +212,36 @@ class HomeFragment : Fragment() {
                                 val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
                                 imageView.setImageBitmap(bitmap)
                             } catch (_: Exception) {}
+                        }
+
+                        // Botão para abrir no Google Maps
+                        openInMapsButton.setOnClickListener {
+                            // Pega a localização atual
+                            if (ActivityCompat.checkSelfPermission(
+                                    requireContext(),
+                                    Manifest.permission.ACCESS_FINE_LOCATION
+                                ) != PackageManager.PERMISSION_GRANTED &&
+                                ActivityCompat.checkSelfPermission(
+                                    requireContext(),
+                                    Manifest.permission.ACCESS_COARSE_LOCATION
+                                ) != PackageManager.PERMISSION_GRANTED
+                            ) {
+                                Toast.makeText(container.context, "Permissão de localização necessária", Toast.LENGTH_SHORT).show()
+                                return@setOnClickListener
+                            }
+
+                            fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+                                if (location != null && !item.endereco.isNullOrEmpty()) {
+                                    // Monta a URL do Google Maps
+                                    val endereco = item.endereco
+                                    val uri = "https://www.google.com/maps/dir/${location.latitude},${location.longitude}/${endereco.toString().replace(" ", "+")}"
+                                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(uri))
+                                    intent.setPackage("com.google.android.apps.maps")
+                                    container.context.startActivity(intent)
+                                } else {
+                                    Toast.makeText(container.context, "Não foi possível obter localização ou endereço", Toast.LENGTH_SHORT).show()
+                                }
+                            }
                         }
 
                         container.addView(itemView)
